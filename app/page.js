@@ -998,54 +998,9 @@ export default function Home() {
           </div>
 
           <div className="how-grid">
-            <article className="how-card how-contacts-card reveal">
-              <div className="how-card-topline">
-                <span>01 / СВЯЗЬ</span>
-                <Icon name="message" size={27} />
-              </div>
-
-              <h3>Оставь заявку</h3>
-
-              <p>
-                Выбери удобный способ связаться с нами —
-                ответим и обсудим аренду.
-              </p>
-
-              <div className="how-contact-links">
-                <a
-                  className="how-contact-link"
-                  href={telegramUrl}
-                  target={external ? "_blank" : undefined}
-                  rel="noreferrer"
-                >
-                  <Icon name="send" size={17} />
-                  Telegram
-                </a>
-
-                <a
-                  className="how-contact-link"
-                  href={avitoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <span className="avito-mark">А</span>
-                  Авито
-                </a>
-
-                <a
-                  className="how-contact-link"
-                  href={phoneHref}
-                  onClick={handlePhoneClick}
-                >
-                  <Icon name="phone" size={17} />
-                  Позвонить
-                </a>
-              </div>
-            </article>
-
             <article className="how-card how-calendar-card reveal">
               <div className="how-card-topline">
-                <span>02 / ДАТА</span>
+                <span>01 / ДАТА</span>
                 <Icon name="calendar" size={27} />
               </div>
 
@@ -1158,6 +1113,53 @@ export default function Home() {
                 <span><i className="legend-booked" />Занято</span>
               </div>
             </article>
+
+            <article className="how-card how-contacts-card reveal">
+              <div className="how-card-topline">
+                <span>02 / СВЯЗЬ</span>
+                <Icon name="message" size={27} />
+              </div>
+
+              <h3>Оставь заявку</h3>
+
+              <p>
+                Выбери удобный способ связаться с нами —
+                ответим и обсудим аренду.
+              </p>
+
+              <div className="how-contact-links">
+                <a
+                  className="how-contact-link"
+                  href={telegramUrl}
+                  target={external ? "_blank" : undefined}
+                  rel="noreferrer"
+                >
+                  <Icon name="send" size={17} />
+                  Telegram
+                </a>
+
+                <a
+                  className="how-contact-link"
+                  href={avitoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span className="avito-mark">А</span>
+                  Авито
+                </a>
+
+                <a
+                  className="how-contact-link"
+                  href={phoneHref}
+                  onClick={handlePhoneClick}
+                >
+                  <Icon name="phone" size={17} />
+                  Позвонить
+                </a>
+              </div>
+            </article>
+
+            
 
             <article className="how-card how-delivery-card reveal">
               <div className="how-card-topline">
