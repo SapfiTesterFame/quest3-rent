@@ -4285,3 +4285,413 @@ html {
     max-width: none;
   }
 }
+
+/* =========================================================
+   MOBILE OPTIMIZATION — SCENARIOS + PRICING
+   Только мобильная версия
+   ========================================================= */
+
+@media (max-width: 760px) {
+
+  /* ========================================
+     СЛАЙД 02 — ОДИН ШЛЕМ, ТРИ НОВЫХ МИРА
+     ======================================== */
+
+  #scenarios.scenarios-section {
+    height: auto;
+    min-height: 0;
+    padding: 65px 0 55px;
+    overflow: visible;
+  }
+
+  #scenarios .scenarios-container {
+    width: calc(100% - 36px) !important;
+    max-width: none !important;
+    margin-inline: auto;
+  }
+
+  #scenarios .scenarios-heading {
+    display: block;
+    margin-bottom: 25px;
+  }
+
+  #scenarios .scenarios-heading h2 {
+    margin-top: 15px;
+    font-size: clamp(39px, 10.5vw, 53px);
+    line-height: 1;
+  }
+
+  #scenarios .scenarios-heading > p {
+    margin-top: 16px;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  /* Каждый ролик — отдельной строкой */
+
+  #scenarios .scenarios-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-flow: row !important;
+    gap: 18px !important;
+    width: 100%;
+  }
+
+  #scenarios .scenario-card {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    border-radius: 19px;
+  }
+
+  /* Увеличиваем видеоролики */
+
+  #scenarios .scenario-media {
+    position: relative;
+    width: 100%;
+    height: clamp(245px, 72vw, 330px);
+    aspect-ratio: auto;
+    overflow: hidden;
+    border-radius: 18px;
+  }
+
+  #scenarios .scenario-video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #scenarios .scenario-topline {
+    top: 15px;
+    left: 16px;
+    right: 16px;
+    font-size: 10px;
+  }
+
+  #scenarios .scenario-card-copy {
+    left: 18px;
+    right: 18px;
+    bottom: 19px;
+  }
+
+  #scenarios .scenario-card-copy h3 {
+    margin: 8px 0 6px;
+    font-size: 35px;
+  }
+
+  #scenarios .scenario-card-copy p {
+    max-width: 280px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  #scenarios .scenarios-bottom {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 23px;
+  }
+
+  #scenarios .scenarios-bottom > span,
+  #scenarios .scenarios-link {
+    font-size: 12px;
+  }
+
+
+  /* ========================================
+     СЛАЙД 03 — ВЫБИРАЙ СВОЙ СРОК
+     ======================================== */
+
+  #pricing.pricing-section {
+    display: block;
+    height: auto;
+    min-height: 0;
+    padding: 65px 0 55px;
+    overflow: visible;
+  }
+
+  #pricing .pricing-layout {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 25px;
+  }
+
+  /* Заголовок — исправляем слишком большой размер */
+
+  #pricing .pricing-title {
+    font-size: clamp(48px, 12vw, 62px) !important;
+    line-height: 1 !important;
+    letter-spacing: -0.035em !important;
+  }
+
+  #pricing .pricing-intro > p {
+    max-width: 340px;
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  #pricing .pricing-intro-note {
+    margin-top: 15px;
+    font-size: 10px;
+  }
+
+  #pricing .pricing-controls {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Две карточки в ряд */
+
+  #pricing .tariff-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 11px !important;
+    width: 100%;
+  }
+
+  #pricing .tariff-card {
+    display: flex;
+    min-width: 0;
+    min-height: 160px;
+    padding: 16px 12px 13px;
+    border-radius: 16px;
+  }
+
+  #pricing .tariff-title {
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  #pricing .tariff-title strong {
+    font-size: clamp(30px, 8.5vw, 36px);
+  }
+
+  #pricing .tariff-title > span {
+    font-size: 10px;
+  }
+
+  #pricing .tariff-description {
+    min-height: 43px;
+    gap: 3px;
+    margin-top: 8px;
+    font-size: 9px;
+    line-height: 1.4;
+  }
+
+  #pricing .tariff-description b {
+    font-size: 10px;
+    line-height: 1.35;
+  }
+
+  #pricing .tariff-description > span {
+    font-size: 9px;
+  }
+
+  #pricing .tariff-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+    margin-top: auto;
+    padding-top: 12px;
+  }
+
+  #pricing .tariff-bottom strong {
+    font-size: clamp(17px, 4.7vw, 20px);
+    white-space: nowrap;
+  }
+
+  #pricing .tariff-bottom small {
+    font-size: 9px;
+  }
+
+  #pricing .popular-tag {
+    top: -10px;
+    padding: 4px 8px;
+    font-size: 8px;
+  }
+
+  /* Свой срок — компактная широкая карточка */
+
+  #pricing .tariff-card-custom {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    min-height: 78px;
+    padding: 12px 14px;
+  }
+
+  #pricing .tariff-card-custom .tariff-title {
+    align-items: center;
+    gap: 7px;
+  }
+
+  #pricing .tariff-card-custom .tariff-title strong {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    font-size: 23px;
+  }
+
+  #pricing .tariff-card-custom .tariff-title > span {
+    font-size: 10px;
+  }
+
+  #pricing .tariff-card-custom .tariff-description {
+    min-height: 0;
+    margin: 0;
+  }
+
+  #pricing .tariff-card-custom .tariff-description b {
+    font-size: 10px;
+  }
+
+  #pricing .tariff-card-custom .tariff-bottom {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+  }
+
+  #pricing .tariff-card-custom .tariff-bottom strong {
+    font-size: 12px;
+  }
+
+  #pricing .tariff-card-custom .tariff-bottom i {
+    position: static;
+    width: 27px;
+    height: 27px;
+  }
+
+
+  /* ========================================
+     ПАНЕЛЬ СВОЕГО СРОКА
+     ======================================== */
+
+  #pricing .custom-period-panel {
+    margin-top: 14px;
+    padding: 18px 15px;
+    border-radius: 17px;
+  }
+
+  #pricing .custom-period-head {
+    align-items: center;
+    gap: 10px;
+  }
+
+  #pricing .custom-period-head h3 {
+    max-width: 175px;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+
+  #pricing .custom-days-value {
+    gap: 5px;
+  }
+
+  #pricing .custom-days-value strong {
+    font-size: 39px;
+  }
+
+  #pricing .custom-days-value span {
+    font-size: 10px;
+  }
+
+  #pricing .range-label {
+    margin-top: 19px;
+    font-size: 10px;
+  }
+
+  #pricing .range-scale {
+    font-size: 9px;
+  }
+
+  #pricing .custom-price-output {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 17px;
+    padding-top: 14px;
+  }
+
+  #pricing .custom-price-output > div {
+    min-width: 0;
+  }
+
+  #pricing .custom-price-output span {
+    font-size: 10px;
+    line-height: 1.35;
+  }
+
+  #pricing .custom-price-output strong {
+    font-size: clamp(18px, 5vw, 22px);
+    white-space: nowrap;
+  }
+
+
+  /* ========================================
+     ВЫБРАННЫЙ ТАРИФ И КНОПКИ БРОНИРОВАНИЯ
+     ======================================== */
+
+  #pricing .pricing-selection {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 18px;
+    padding-top: 16px;
+  }
+
+  #pricing .pricing-selected-copy {
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  #pricing .pricing-selected-copy b {
+    font-size: 15px;
+  }
+
+  #pricing .pricing-selected-copy small {
+    font-size: 10px;
+  }
+
+  #pricing .pricing-booking-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  #pricing .pricing-availability-button,
+  #pricing .pricing-booking {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    min-height: 49px;
+    padding-inline: 12px;
+    font-size: 11px;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+
+/* Очень узкие телефоны */
+
+@media (max-width: 360px) {
+  #pricing .tariff-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  #pricing .tariff-card-custom {
+    grid-column: auto;
+  }
+}
