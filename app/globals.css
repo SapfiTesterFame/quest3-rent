@@ -5049,3 +5049,12 @@ html {
     grid-column: auto;
   }
 }
+
+@media (max-width: 760px) {
+  #delivery .delivery-copy h2 {
+    font-size: clamp(38px, 9.5vw, 48px) !important;
+    line-height: 1.02 !important;
+    letter-spacing: -.075em !important;
+    max-width: 100% !important;
+  }
+}

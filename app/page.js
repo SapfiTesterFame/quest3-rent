@@ -249,6 +249,7 @@ export default function Home() {
   const [todayKey, setTodayKey] = useState("");
   const [phoneModalOpen, setPhoneModalOpen] = useState(false);
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
+  const [bookingModalMode, setBookingModalMode] = useState("tariff");
   const [phoneCopied, setPhoneCopied] = useState(false);
   const [maxCopied, setMaxCopied] = useState(false);
 
@@ -302,6 +303,18 @@ export default function Home() {
   const closeBookingModal = () => {
     setBookingModalOpen(false);
     setMaxCopied(false);
+  };
+
+  const openGeneralBookingModal = () => {
+    setBookingModalMode("general");
+    setMaxCopied(false);
+    setBookingModalOpen(true);
+  };
+
+  const openTariffBookingModal = () => {
+    setBookingModalMode("tariff");
+    setMaxCopied(false);
+    setBookingModalOpen(true);
   };
 
   const handleMaxBookingClick = async () => {
@@ -581,15 +594,14 @@ export default function Home() {
             </p>
 
             <div className="hero-actions hero-enter hero-delay-4">
-              <a
+              <button
                 className="button button-primary"
-                href={telegramUrl}
-                target={external ? "_blank" : undefined}
-                rel="noreferrer"
+                type="button"
+                onClick={openGeneralBookingModal}
               >
                 <Icon name="send" size={17} />
-                Забронировать в Telegram
-              </a>
+                Забронировать
+              </button>
 
               <a className="hero-more" href="#experience">
                 Узнать больше
@@ -961,10 +973,7 @@ export default function Home() {
                 <button
                   className="button button-primary pricing-booking"
                   type="button"
-                  onClick={() => {
-                    setMaxCopied(false);
-                    setBookingModalOpen(true);
-                  }}
+                  onClick={openTariffBookingModal}
                 >
                   <Icon name="send" size={16} />
                   Забронировать выбранный срок
@@ -1140,12 +1149,12 @@ export default function Home() {
 
                 <a
                   className="how-contact-link"
-                  href={avitoUrl}
+                  href={maxProfileUrl}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <span className="avito-mark">А</span>
-                  Авито
+                  <span className="booking-max-symbol">M</span>
+                  MAX
                 </a>
 
                 <a
@@ -1158,8 +1167,6 @@ export default function Home() {
                 </a>
               </div>
             </article>
-
-            
 
             <article className="how-card how-delivery-card reveal">
               <div className="how-card-topline">
@@ -1349,7 +1356,6 @@ export default function Home() {
         </div>
       </section>
 
-
       {/* FOOTER */}
 
       <footer className="site-footer">
@@ -1410,21 +1416,28 @@ export default function Home() {
             </div>
 
             <span className="phone-modal-eyebrow">
-              БРОНИРОВАНИЕ · QUEST 3
+              {bookingModalMode === "general"
+                ? "СВЯЗЬ · QUEST 3"
+                : "БРОНИРОВАНИЕ · QUEST 3"}
             </span>
 
             <h2 id="booking-modal-title">
-              Куда отправить заявку?
+              {bookingModalMode === "general"
+                ? "Где вам удобнее оставить заявку?"
+                : "Куда отправить заявку?"}
             </h2>
 
             <p>
-              Выбери удобный способ связи. Мы уже подготовили
-              сообщение с выбранным сроком аренды.
+              {bookingModalMode === "general"
+                ? "Выберите удобный способ связи — ответим на вопросы и поможем оформить аренду Quest 3."
+                : "Выберите удобный способ связи. Мы уже подготовили сообщение с выбранным сроком аренды."}
             </p>
 
-            <div className="booking-modal-message">
-              {bookingMessage}
-            </div>
+            {bookingModalMode === "tariff" && (
+              <div className="booking-modal-message">
+                {bookingMessage}
+              </div>
+            )}
 
             <div className="booking-modal-options">
 
@@ -1432,7 +1445,7 @@ export default function Home() {
 
               <a
                 className="booking-modal-option booking-modal-option-telegram"
-                href={telegramBookingUrl}
+                href={bookingModalMode === "general" ? telegramUrl : telegramBookingUrl}
                 target="_blank"
                 rel="noreferrer"
                 onClick={closeBookingModal}
@@ -1443,7 +1456,11 @@ export default function Home() {
 
                 <span className="booking-option-copy">
                   <strong>Telegram</strong>
-                  <small>Откроется чат с готовым текстом</small>
+                  <small>
+                    {bookingModalMode === "general"
+                      ? "Напишите нам в Telegram"
+                      : "Откроется чат с готовым текстом"}
+                  </small>
                 </span>
 
                 <Icon name="arrow" size={23} />
@@ -1456,7 +1473,11 @@ export default function Home() {
                 href={maxProfileUrl}
                 target="_blank"
                 rel="noreferrer"
-                onClick={handleMaxBookingClick}
+                onClick={
+                  bookingModalMode === "general"
+                    ? closeBookingModal
+                    : handleMaxBookingClick
+                }
               >
                 <span className="booking-option-icon booking-max-symbol">
                   M
@@ -1466,9 +1487,11 @@ export default function Home() {
                   <strong>MAX</strong>
 
                   <small aria-live="polite">
-                    {maxCopied
-                      ? "Заявка скопирована — вставь её в чат"
-                      : "Текст заявки скопируется автоматически"}
+                    {bookingModalMode === "general"
+                      ? "Напишите нам в MAX"
+                      : maxCopied
+                        ? "Заявка скопирована — вставь её в чат"
+                        : "Текст заявки скопируется автоматически"}
                   </small>
                 </span>
 
