@@ -588,7 +588,7 @@ export default function Home() {
             </h1>
 
             <p className="hero-description hero-enter hero-delay-3">
-              Quest 3 — виртуальная реальность без покупки.<br className="desktop-break" /> Аренда с бесплатной доставкой по Хабаровску
+              Quest 3 — виртуальная реальность без покупки.<br className="desktop-break" /> Аренда с бесплатной доставкой по Хабаровску {" "}
               <br className="desktop-break" />
               всего от 700 рублей за сутки.
             </p>

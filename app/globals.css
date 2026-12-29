@@ -5058,3 +5058,55 @@ html {
     max-width: 100% !important;
   }
 }
+
+/* =================================================
+   MOBILE FIXES — HERO + DELIVERY TITLE
+   ================================================= */
+
+@media (max-width: 760px) {
+
+  /* Описание на первом экране немного выше */
+  .hero-section .hero-description {
+    position: relative;
+    top: -6px;
+  }
+
+  /* Кнопка бронирования немного компактнее */
+  .hero-section .hero-actions > .button {
+    min-height: 46px !important;
+    padding: 0 17px !important;
+    font-size: 11px !important;
+    gap: 9px !important;
+  }
+
+  .hero-section .hero-actions > .button svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* Заголовок доставки — возвращаем переносы */
+  #delivery .delivery-copy {
+    min-width: 0 !important;
+  }
+
+  #delivery .delivery-copy h2 {
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: clamp(36px, 9.7vw, 44px) !important;
+    line-height: 1.04 !important;
+    letter-spacing: -.07em !important;
+    overflow: visible !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+
+  #delivery .delivery-copy h2 br {
+    display: inline !important;
+  }
+
+  #delivery .delivery-copy h2 span {
+    display: inline-block;
+    max-width: 100%;
+    white-space: nowrap;
+  }
+}
