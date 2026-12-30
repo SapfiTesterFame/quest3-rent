@@ -9,15 +9,15 @@ export const metadata = {
         alternates: { canonical: "/" },
       }
     : {}),
-  title: "Аренда VR-шлема в Хабаровске | ВНЕ ЭКРАНА",
+  title: "Аренда VR-шлема в Хабаровске | VR Прокат 27",
   description:
     "Прокат VR-шлема Quest 3 в Хабаровске на 1–30 дней. VR-очки для игр, фильмов и смешанной реальности. Доставка по городу и помощь с настройкой.",
-  applicationName: "ВНЕ ЭКРАНА",
+  applicationName: "VR Прокат 27",
   openGraph: {
     title: "Аренда VR-шлема в Хабаровске | VR прокат 27",
     description:
       "VR-шлем Quest 3 напрокат в Хабаровске на срок от 1 до 30 дней. Доставка и помощь с настройкой.",
-    siteName: "ВНЕ ЭКРАНА",
+    siteName: "VR Прокат 27",
     locale: "ru_RU",
     type: "website",
     ...(siteUrl
@@ -36,7 +36,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Аренда VR-шлема в Хабаровске | ВНЕ ЭКРАНА",
+    title: "Аренда VR-шлема в Хабаровске | VR Прокат 27",
     description:
       "VR-шлем Quest 3 напрокат в Хабаровске на 1–30 дней. Доставка и помощь с настройкой.",
     ...(siteUrl ? { images: [`${siteUrl}/images/quest-hero.webp`] } : {}),
@@ -60,7 +60,7 @@ const structuredData = {
     {
       "@type": "Organization",
       "@id": siteUrl ? `${siteUrl}/#organization` : undefined,
-      name: "ВНЕ ЭКРАНА",
+      name: "VR Прокат 27",
       ...(siteUrl ? { url: siteUrl } : {}),
     },
     {
@@ -85,7 +85,7 @@ const structuredData = {
       },
       provider: {
         "@type": "Organization",
-        name: "ВНЕ ЭКРАНА",
+        name: "VR Прокат 27",
         ...(siteUrl ? { url: siteUrl } : {}),
       },
       ...(siteUrl ? { url: siteUrl } : {}),
